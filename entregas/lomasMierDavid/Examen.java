@@ -53,11 +53,60 @@ public class Examen {
 
         int altoVista = 11;
         int anchoVista = 11;
+        Scanner sc = new Scanner(System.in);
+        String tecla = "";
 
+        while (!tecla.equals("Q") && !tecla.equals("q")) {
+            limpiarPantalla();
+            dibujarVista(mundo, mosaicos, filaCursor, columnaCursor, altoVista, anchoVista);
+            dibujarEstado(filaCursor, columnaCursor);
+
+            tecla = sc.nextLine();
+
+            int nuevaFila = filaCursor;
+            int nuevaColumna = columnaCursor;
+
+            if (tecla.equals("W") || tecla.equals("w")) {
+                nuevaFila--;
+            } else if (tecla.equals("S") || tecla.equals("s")) {
+                nuevaFila++;
+            } else if (tecla.equals("A") || tecla.equals("a")) {
+                nuevaColumna--;
+            } else if (tecla.equals("D") || tecla.equals("d")) {
+                nuevaColumna++;
+            }
+
+            if (destinoValido(nuevaFila, nuevaColumna)) {
+                filaCursor = nuevaFila;
+                columnaCursor = nuevaColumna;
+            }
+        }
     }
 
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }
+    static void dibujarVista(int[][] mundo, String[] mosaicos, int filaCursor,
+        int columnaCursor, int altoVista, int anchoVista) {
+    for (int r = -(altoVista / 2); r <= altoVista / 2; r++) {
+        for (int c = -(anchoVista / 2); c <= anchoVista / 2; c++) {
+            if (r == 0 && c == 0) {
+                System.out.print("<0>");
+            } else {
+                System.out.print(mosaicos[mundo[filaCursor + r][columnaCursor + c]]);
+            }
+        }
+        System.out.println();
+    }
+}
+
+static void dibujarEstado(int filaCursor, int columnaCursor) {
+    System.out.println("Posición (" + filaCursor + ", " + columnaCursor + ")");
+    System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
+}
+
+static boolean destinoValido(int fila, int columna) {
+    return fila >= 5 && fila <= 34 && columna >= 5 && columna <= 74;
+}
 }
