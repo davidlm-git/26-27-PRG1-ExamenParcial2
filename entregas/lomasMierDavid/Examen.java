@@ -21,6 +21,7 @@ public class Examen {
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0 },
@@ -53,13 +54,19 @@ public class Examen {
 
         int altoVista = 11;
         int anchoVista = 11;
+
+        int[] chinFila = new int[5];
+        int[] chinCol = new int[5];
+        int cantidad = 0;
+
         Scanner sc = new Scanner(System.in);
         String tecla = "";
 
         while (!tecla.equals("Q") && !tecla.equals("q")) {
             limpiarPantalla();
-            dibujarVista(mundo, mosaicos, filaCursor, columnaCursor, altoVista, anchoVista);
-            dibujarEstado(filaCursor, columnaCursor);
+            dibujarVista(mundo, mosaicos, filaCursor, columnaCursor, altoVista, anchoVista,
+                    chinFila, chinCol, cantidad);
+            dibujarEstado(filaCursor, columnaCursor, cantidad);
 
             tecla = sc.nextLine();
 
@@ -74,6 +81,13 @@ public class Examen {
                 nuevaColumna--;
             } else if (tecla.equals("D") || tecla.equals("d")) {
                 nuevaColumna++;
+            } else if (tecla.equals("P") || tecla.equals("p")) {
+                int pos = buscarChincheta(chinFila, chinCol, cantidad, filaCursor, columnaCursor);
+                if (pos != -1) {
+                    cantidad = quitarChincheta(chinFila, chinCol, cantidad, pos);
+                } else if (cantidad < 5) {
+                    cantidad = ponerChincheta(chinFila, chinCol, cantidad, filaCursor, columnaCursor);
+                }
             }
 
             if (destinoValido(nuevaFila, nuevaColumna)) {
@@ -83,30 +97,60 @@ public class Examen {
         }
     }
 
+    static void dibujarVista(int[][] mundo, String[] mosaicos, int filaCursor,
+            int columnaCursor, int altoVista, int anchoVista,
+            int[] chinFila, int[] chinCol, int cantidad) {
+        for (int r = -(altoVista / 2); r <= altoVista / 2; r++) {
+            for (int c = -(anchoVista / 2); c <= anchoVista / 2; c++) {
+                int fila = filaCursor + r;
+                int columna = columnaCursor + c;
+                if (r == 0 && c == 0) {
+                    System.out.print("<0>");
+                } else if (buscarChincheta(chinFila, chinCol, cantidad, fila, columna) != -1) {
+                    System.out.print("(P)");
+                } else {
+                    System.out.print(mosaicos[mundo[fila][columna]]);
+                }
+            }
+            System.out.println();
+        }
+    }
+
+    static void dibujarEstado(int filaCursor, int columnaCursor, int cantidad) {
+        System.out.println("Posición (" + filaCursor + ", " + columnaCursor
+                + ") | Chinchetas: " + cantidad + "/5");
+        System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
+    }
+
+    static boolean destinoValido(int fila, int columna) {
+        return fila >= 5 && fila <= 34 && columna >= 5 && columna <= 74;
+    }
+
+    static int buscarChincheta(int[] chinFila, int[] chinCol, int cantidad, int fila, int columna) {
+        for (int i = 0; i < cantidad; i++) {
+            if (chinFila[i] == fila && chinCol[i] == columna) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    static int ponerChincheta(int[] chinFila, int[] chinCol, int cantidad, int fila, int columna) {
+        chinFila[cantidad] = fila;
+        chinCol[cantidad] = columna;
+        return cantidad + 1;
+    }
+
+    static int quitarChincheta(int[] chinFila, int[] chinCol, int cantidad, int pos) {
+        for (int i = pos; i < cantidad - 1; i++) {
+            chinFila[i] = chinFila[i + 1];
+            chinCol[i] = chinCol[i + 1];
+        }
+        return cantidad - 1;
+    }
+
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }
-    static void dibujarVista(int[][] mundo, String[] mosaicos, int filaCursor,
-        int columnaCursor, int altoVista, int anchoVista) {
-    for (int r = -(altoVista / 2); r <= altoVista / 2; r++) {
-        for (int c = -(anchoVista / 2); c <= anchoVista / 2; c++) {
-            if (r == 0 && c == 0) {
-                System.out.print("<0>");
-            } else {
-                System.out.print(mosaicos[mundo[filaCursor + r][columnaCursor + c]]);
-            }
-        }
-        System.out.println();
-    }
-}
-
-static void dibujarEstado(int filaCursor, int columnaCursor) {
-    System.out.println("Posición (" + filaCursor + ", " + columnaCursor + ")");
-    System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
-}
-
-static boolean destinoValido(int fila, int columna) {
-    return fila >= 5 && fila <= 34 && columna >= 5 && columna <= 74;
-}
 }
